@@ -1506,6 +1506,7 @@ class ConfigurableTask(Task):
             elif (
                 type(gold) is not type(result)
                 and "bypass" not in self._metric_fn_list.keys()
+                and result is not None
             ):
                 # cast gold to the same type as result
                 gold = type(result)(gold)

@@ -112,7 +112,11 @@ class MultiChoiceRegexFilter(RegexFilter):
         # independently (and keep them a list.)
 
         def find_match(regex, resp, convert_dict={}):
-            match = regex.findall(resp)
+            print(f"resp: {resp}")
+            if resp is None:
+                match = False
+            else:
+                match = regex.findall(resp)
             if match:
                 match = match[self.group_select]
                 if isinstance(match, tuple):
@@ -170,7 +174,7 @@ class MultiChoiceRegexFilter(RegexFilter):
             filtered = []
             for resp in r:
                 match = find_match(self.regex, resp)
-                if not match:
+                if not match and resp is not None:
                     match = find_match(
                         fallback_regex, filter_ignores(resp), choice_to_alpha
                     )
